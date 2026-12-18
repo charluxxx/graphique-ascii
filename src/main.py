@@ -1,6 +1,6 @@
 import curses
 from settings import MAP_W, MAP_H
-from carte import creer_carte, est_libre
+from carte import generer_donjon, est_libre
 
 MAP_W = 100
 MAP_H = 50
@@ -9,11 +9,8 @@ def main(stdsrc):
     curses.curs_set(0)
     stdsrc.keypad(True)
 
-    carte = creer_carte(MAP_W, MAP_H)
-    for i in range(10, 30):
-        carte[20][i] = "#"
-
-    px, py = 5, 5
+    carte, salles = generer_donjon(MAP_W, MAP_H)
+    px, py = salles[0].centre()
 
     while True:
         hauteur, largeur = stdsrc.getmaxyx()
