@@ -1,22 +1,9 @@
 import curses
+from settings import MAP_W, MAP_H
+from carte import creer_carte, est_libre
 
 MAP_W = 100
 MAP_H = 50
-
-def creer_carte(largeur, hauteur):
-    carte = []
-    for y in range(hauteur):
-        ligne = []
-        for x in range(largeur):
-            if x == 0 or y == 0 or x == largeur - 1 or y == hauteur - 1:
-                ligne.append("#")
-            else:
-                ligne.append(".")
-        carte.append(ligne)
-    return carte
-
-def est_libre(carte, x, y):
-    return carte[y][x] != "#"
 
 def main(stdsrc):
     curses.curs_set(0)
