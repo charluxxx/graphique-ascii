@@ -1,3 +1,4 @@
 MAP_W = 100
 MAP_H = 50
 OBSTACLES = {"#"}
+RAYON_VUE = 8
